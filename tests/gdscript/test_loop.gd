@@ -69,6 +69,21 @@ func test_prefs_roundtrip() -> void:
 	again.wipe_prefs()
 	assert_false(again.recall_prefs(), "wiped prefs miss")
 
+func test_louder_steps_reach_one() -> void:
+	var prefs = PrefsRules.new()
+	assert_true(prefs.set_loudness(0.8), "start")
+	assert_true(prefs.set_loudness(prefs.loudness + 0.1), "louder once")
+	assert_true(prefs.set_loudness(prefs.loudness + 0.1), "louder reaches one")
+	assert_almost_eq(prefs.loudness, 1.0, 0.001, "top is one")
+	assert_false(prefs.set_loudness(prefs.loudness + 0.1), "past one rejected")
+
+func test_menu_lens_top_left() -> void:
+	var packed = load("res://scenes/menus/front_sheet.tscn")
+	var node = packed.instantiate()
+	var lens = node.get_node("SheetLens")
+	assert_eq(lens.anchor_mode, Camera2D.ANCHOR_MODE_FIXED_TOP_LEFT, "menu fills the screen")
+	node.free()
+
 func test_menu_scenes_load() -> void:
 	var rows = [
 		["res://scenes/menus/front_sheet.tscn", "Control"],

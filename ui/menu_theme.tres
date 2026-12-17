@@ -1,0 +1,123 @@
+[gd_resource type="Theme" load_steps=15 format=3]
+
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="1_body"]
+[ext_resource type="FontFile" path="res://assets/pixelboy_ninja_adventure/font/NormalFont.ttf" id="2_title"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/ui/button_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/ui/button_hover.png" id="4_hover"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/ui/button_selected.png" id="5_selected"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/ui/button_disabled.png" id="6_disabled"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/ui/panel.png" id="7_panel"]
+
+[sub_resource type="StyleBoxTexture" id="box_normal"]
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+texture = ExtResource("3_normal")
+texture_margin_left = 9.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="box_hover"]
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+texture = ExtResource("4_hover")
+texture_margin_left = 9.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="box_selected"]
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+texture = ExtResource("5_selected")
+texture_margin_left = 9.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="box_pressed"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+texture = ExtResource("5_selected")
+texture_margin_left = 9.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 6.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="box_disabled"]
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+texture = ExtResource("6_disabled")
+texture_margin_left = 9.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="box_focus"]
+
+[sub_resource type="StyleBoxTexture" id="box_panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("7_panel")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[resource]
+default_font = ExtResource("1_body")
+default_font_size = 32
+Button/colors/font_color = Color(0.91, 0.83, 0.97, 1)
+Button/colors/font_disabled_color = Color(0.48, 0.43, 0.56, 1)
+Button/colors/font_focus_color = Color(0.91, 0.83, 0.97, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0.055, 0.04, 0.094, 1)
+Button/constants/outline_size = 0
+Button/styles/disabled = SubResource("box_disabled")
+Button/styles/focus = SubResource("box_focus")
+Button/styles/hover = SubResource("box_hover")
+Button/styles/normal = SubResource("box_normal")
+Button/styles/pressed = SubResource("box_pressed")
+Label/colors/font_color = Color(0.91, 0.83, 0.97, 1)
+Label/colors/font_shadow_color = Color(0.055, 0.04, 0.094, 0.9)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Panel/styles/panel = SubResource("box_panel")
+PanelContainer/styles/panel = SubResource("box_panel")
+SelectedButton/base_type = &"Button"
+SelectedButton/colors/font_color = Color(1, 1, 1, 1)
+SelectedButton/colors/font_outline_color = Color(0.1, 0.04, 0.15, 1)
+SelectedButton/constants/outline_size = 6
+SelectedButton/styles/hover = SubResource("box_selected")
+SelectedButton/styles/normal = SubResource("box_selected")
+SheetTitle/base_type = &"Label"
+SheetTitle/colors/font_color = Color(0.96, 0.9, 1, 1)
+SheetTitle/colors/font_outline_color = Color(0.68, 0.255, 0.87, 1)
+SheetTitle/colors/font_shadow_color = Color(0.055, 0.04, 0.094, 1)
+SheetTitle/constants/outline_size = 8
+SheetTitle/constants/shadow_offset_x = 4
+SheetTitle/constants/shadow_offset_y = 6
+SheetTitle/font_sizes/font_size = 64
+SheetTitle/fonts/font = ExtResource("2_title")
+NoticeLabel/base_type = &"Label"
+NoticeLabel/colors/font_color = Color(0.91, 0.83, 0.97, 1)
+NoticeLabel/constants/outline_size = 6
+NoticeLabel/colors/font_outline_color = Color(0.055, 0.04, 0.094, 1)
+HintLabel/base_type = &"Label"
+HintLabel/colors/font_color = Color(0.66, 0.58, 0.78, 1)
+HintLabel/font_sizes/font_size = 16
