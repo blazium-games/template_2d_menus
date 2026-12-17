@@ -1,6 +1,6 @@
 # Menus 2D
 
-Menus 2D is a set of separate menus plus a three-slot save. Copy one scene with its script. Do not copy the whole starter unless you want every menu.
+Menus 2D is a set of separate menus plus a three-slot save. Copy one scene with its script. Do not copy the whole starter unless you want every menu. A copied sheet also needs ui/menu_theme.tres, scenes/menus/backdrop.tscn, scripts/backdrop.gd, scripts/sheet_flair.gd, and the assets they load, or delete the Backdrop and Flair nodes and clear the theme.
 
 The main scene is scenes/menus/front_sheet.tscn.
 
@@ -11,9 +11,13 @@ The main scene is scenes/menus/front_sheet.tscn.
 - scenes/menus/prefs_sheet.tscn and scripts/prefs_sheet.gd is settings.
 - scenes/menus/thanks_sheet.tscn and scripts/thanks_sheet.gd is credits.
 - scenes/menus/keep_sheet.tscn and scripts/keep_sheet.gd is save.
-- scenes/menus/recall_sheet.tscn and scripts/recall_sheet.gd is load. Empty slots stay disabled.
+- scenes/menus/recall_sheet.tscn and scripts/recall_sheet.gd is load. Empty and old slots are grey, and a click on one says why.
 - scenes/menus/confirm_sheet.tscn and scripts/confirm_sheet.gd is yes or no.
-- scenes/play_stage.tscn and scripts/play_stage.gd is the small scene pause freezes.
+- scenes/play_stage.tscn and scripts/play_stage.gd is the small scene pause freezes. It is laid out in screen pixels so the menus' top-left lenses line up with it.
+- ui/menu_theme.tres is the one Theme every sheet uses: m5x7 font, Hub-purple pixel buttons and panel, and the SelectedButton, SheetTitle, NoticeLabel, and HintLabel variations.
+- scenes/menus/backdrop.tscn and scripts/backdrop.gd draw the moving grass field, trees, and walking ninjas behind each menu.
+- scripts/sheet_flair.gd is the Flair child of each sheet: selected-row look, cursor, entrance tween, notice colour and shake, sounds, and the music loop. It only reads the sheet's index, notice, and Rows. Delete the node and the sheet still works.
+- assets/ holds the CC0 art, font, and sounds. assets/CREDITS.md lists every file.
 - scripts/slot_rules.gd is the save reject logic. Autowork calls it with no window. Copy it with save, load, pause, and confirm.
 - scripts/prefs_rules.gd stores loudness and fullscreen. Copy it with settings.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt when a menu did not handle that key.

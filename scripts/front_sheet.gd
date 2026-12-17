@@ -3,6 +3,7 @@ extends Control
 # Main menu. Copy this scene and this script together.
 # Save, load, pause, and confirm also need scripts/slot_rules.gd.
 # Settings also needs scripts/prefs_rules.gd.
+# The Flair child (scripts/sheet_flair.gd) adds the selected look, the cursor, and the sounds.
 
 const SlotRules = preload("res://scripts/slot_rules.gd")
 const PrefsRules = preload("res://scripts/prefs_rules.gd")
@@ -56,11 +57,12 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton:
 		return
 	elif event.is_action_pressed("primary"):
+		# Mark it handled first. A scene change leaves the tree right away.
+		get_viewport().set_input_as_handled()
 		_activate(CHOICES[index])
-		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("halt"):
-		_halt_choice()
 		get_viewport().set_input_as_handled()
+		_halt_choice()
 
 func _refresh() -> void:
 	var rows : Node = get_node_or_null("Rows")
@@ -73,8 +75,6 @@ func _refresh() -> void:
 				button.disabled = _row_disabled(choice)
 				if button.disabled:
 					button.modulate = Color(0.45, 0.45, 0.45)
-				elif i == index:
-					button.modulate = Color(1, 0.86, 0.4)
 				else:
 					button.modulate = Color(1, 1, 1)
 	var note : Node = get_node_or_null("Notice")
